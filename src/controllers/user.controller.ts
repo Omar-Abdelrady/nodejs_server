@@ -1,10 +1,15 @@
 import { Request, Response } from "express";
 import { injectable, inject } from "tsyringe";
-import { UserService } from "@/services";
+import {
+  CreateUserInput,
+  IUserService,
+  UpdateUserInput,
+} from "@/interfaces/IUserService.interface";
+import { TOKENS } from "@/container/tokens";
 
 @injectable()
 export class UserController {
-  constructor(@inject(UserService) private userService: UserService) {}
+  constructor(@inject(TOKENS.UserService) private readonly userService: IUserService) {}
 
   public getAll = async (_: Request, res: Response) => {
     const users = await this.userService.findAll();
@@ -12,7 +17,7 @@ export class UserController {
   };
 
   public getById = async (req: Request, res: Response) => {
-    const user = await this.userService.getById(Number(req.params.id));
+    const user = await this.userService.findById(Number(req.params.id));
     if (user) {
       res.send(user);
     } else {
@@ -21,12 +26,12 @@ export class UserController {
   };
 
   public create = async (req: Request, res: Response) => {
-    const user = await this.userService.create(req.body);
+    const user = await this.userService.create(req.body as CreateUserInput);
     res.status(201).send(user);
   };
 
   public update = async (req: Request, res: Response) => {
-    const user = await this.userService.update(Number(req.params.id), req.body);
+    const user = await this.userService.update(Number(req.params.id), req.body as UpdateUserInput);
     if (user) {
       res.send(user);
     } else {

@@ -1,7 +1,7 @@
-export interface IService<T> {
-  findById(id: string): Promise<T | null>;
-  findAll(): Promise<T[]>;
-  create(data: Partial<T>): Promise<T>;
-  update(id: number, data: Partial<T>): Promise<T | null>;
+export interface IService<TEntity, TCreate = Partial<TEntity>, TUpdate = Partial<TEntity>> {
+  findById(id: number): Promise<TEntity | null>;
+  findAll(): Promise<TEntity[]>;
+  create(data: TCreate): Promise<TEntity>;
+  update(id: number, data: TUpdate): Promise<TEntity | null>;
   delete(id: number): Promise<boolean>;
 }

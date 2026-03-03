@@ -1,14 +1,16 @@
 
 import { Sequelize } from 'sequelize';
 import { initModels } from './models';
+import databaseConfig from '@/config/database';
+
+type NodeEnvironment = 'development' | 'test' | 'production';
 
 class Database {
   public sequelize: Sequelize;
 
   constructor() {
-    const env = process.env.NODE_ENV || 'development';
-    // eslint-disable-next-line @typescript-eslint/no-var-requires, @typescript-eslint/no-require-imports
-    const config = require('../config/database')[env];
+    const env = (process.env.NODE_ENV || 'development') as NodeEnvironment;
+    const config = databaseConfig[env];
 
     this.sequelize = new Sequelize({ ...config });
   }

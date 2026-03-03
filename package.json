@@ -1,21 +1,34 @@
 {
-  "name": "pharmacy",
+  "name": "open-source-nodejs-server",
   "version": "1.0.0",
   "main": "dist/server.js",
   "scripts": {
     "dev": "nodemon",
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "jest",
+    "test": "npm run build && jest --passWithNoTests",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "db:migrate": "sequelize-cli db:migrate",
+    "db:migrate:undo": "sequelize-cli db:migrate:undo",
+    "db:migrate:undo:all": "sequelize-cli db:migrate:undo:all",
+    "db:seed": "sequelize-cli db:seed:all",
+    "db:seed:undo": "sequelize-cli db:seed:undo:all",
+    "db:create": "sequelize-cli db:create",
+    "db:drop": "sequelize-cli db:drop"
   },
-  "keywords": [],
+  "keywords": [
+    "nodejs",
+    "express",
+    "typescript",
+    "sequelize",
+    "boilerplate",
+    "open-source"
+  ],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Open-source Node.js server starter with Express, TypeScript, Sequelize, DI, security middleware, and repository pattern.",
   "dependencies": {
-    "body-parser": "^2.2.0",
     "compression": "^1.8.1",
     "cors": "^2.8.5",
     "dotenv": "^17.2.2",

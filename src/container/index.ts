@@ -1,11 +1,11 @@
 import { container } from "tsyringe";
 import { UserService } from "@/services";
 import { UserController } from "@/controllers";
+import { UserRepository } from "@/DB/repositories";
+import { TOKENS } from "@/container/tokens";
+import { IUserService } from "@/interfaces/IUserService.interface";
+import { IUserRepository } from "@/interfaces/IUserRepository.interface";
 
-container.register("UserService", {
-  useClass: UserService,
-});
-
-container.register("UserController", {
-  useClass: UserController,
-});
+container.registerSingleton<IUserRepository>(TOKENS.UserRepository, UserRepository);
+container.registerSingleton<IUserService>(TOKENS.UserService, UserService);
+container.registerSingleton(UserController, UserController);

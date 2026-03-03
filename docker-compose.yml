@@ -3,7 +3,7 @@ version: '3.8'
 services:
   app:
     build: .
-    container_name: pharmacy-app
+    container_name: open-server-app
     ports:
       - "3000:3000"
     volumes:
@@ -12,7 +12,7 @@ services:
     environment:
       - NODE_ENV=development
       - PORT=3000
-      - DB_NAME=pharmacy
+      - DB_NAME=node_server
       - DB_USER=user
       - DB_PASS=password
       - DB_HOST=db
@@ -21,13 +21,13 @@ services:
     depends_on:
       - db
     networks:
-      - pharmacy-network
+      - open-server-network
 
   db:
     image: postgres:13
-    container_name: pharmacy-db
+    container_name: open-server-db
     environment:
-      POSTGRES_DB: pharmacy
+      POSTGRES_DB: node_server
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
     ports:
@@ -35,10 +35,10 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - pharmacy-network
+      - open-server-network
 
 networks:
-  pharmacy-network:
+  open-server-network:
     driver: bridge
 
 volumes:
